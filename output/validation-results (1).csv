@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,PASS - Valid data accepted,PASS,PASS,[]
+T02,Missing or empty input,FAIL - Empty input detected,FAIL,PASS,['Input data is empty']
+T03,Constraint violation,FAIL - Invalid promotion detected,FAIL,PASS,['Invalid promotion value']

@@ -1,0 +1,32 @@
+
+ORIGINAL-TO-OUTPUT WORKFLOW
+===========================
+
+1. INPUT
+   practice-data.csv
+   Original dataset: 160 rows, 4 columns.
+
+2. INSPECTION
+   - Checked columns and data types.
+   - Checked missing values.
+   - Converted date to datetime.
+
+3. SORTING
+   - Sorted by SKU and date.
+
+4. VALIDATION
+   - Checked duplicate SKU-date records.
+   - Detected missing dates per SKU.
+   - Checked units and promotion constraints.
+   - Executed 3 validation tests.
+
+5. CLEANING
+   - Reset the DataFrame index.
+   - Preserved original data values.
+   - No missing values were imputed.
+
+6. OUTPUT
+   clean-time-series.csv
+   Final dataset: 160 rows, 4 columns.
+   Missing values: 0.
+   Duplicate SKU-date records: 0.
