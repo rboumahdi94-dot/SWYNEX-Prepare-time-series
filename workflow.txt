@@ -1,91 +1,115 @@
-ORIGINAL-TO-OUTPUT WORKFLOW
-===========================
+SWYNEX – ORIGINAL-TO-OUTPUT WORKFLOW
+Machine Learning Engineer Internship
 
-TASK 1 — PREPARE TIME SERIES
-----------------------------
+==================================================
+TASK 1 – PREPARE TIME SERIES
+==================================================
 
-1. INPUT
-   practice-data.csv
-   Original dataset: 160 rows, 4 columns.
+INPUT FILES
+- practice-data.csv
+- data-dictionary.csv
 
-2. INSPECTION
-   - Checked columns and data types.
-   - Checked missing values.
-   - Converted date to datetime.
+PROCESS
 
-3. SORTING
-   - Sorted by SKU and date.
+1. Load the original dataset.
+2. Inspect rows, columns, data types and dataset dimensions.
+3. Check missing values.
+4. Convert date column to datetime.
+5. Sort records by SKU and date.
+6. Check duplicate SKU-date combinations.
+7. Check missing dates for each SKU.
+8. Validate units and promotion constraints.
+9. Run validation cases:
+   - T01: Normal input.
+   - T02: Empty input.
+   - T03: Invalid promotion value.
+10. Export the cleaned dataset and validation results.
 
-4. VALIDATION
-   - Checked duplicate SKU-date records.
-   - Detected missing dates per SKU.
-   - Checked units and promotion constraints.
-   - Executed 3 validation tests.
+OUTPUT FILES
+- output/task 1/clean-time-series.csv
+- output/task 1/validation-results.csv
 
-5. CLEANING
-   - Reset the DataFrame index.
-   - Preserved original data values.
-   - No missing values were imputed.
+==================================================
+TASK 2 – BUILD CHRONOLOGICAL BASELINE
+==================================================
 
-6. OUTPUT
-   clean-time-series.csv
-   Final dataset: 160 rows, 4 columns.
-   Missing values: 0.
-   Duplicate SKU-date records: 0.
+INPUT FILE
+- output/task 1/clean-time-series.csv
 
+PROCESS
 
-TASK 2 — BUILD CHRONOLOGICAL BASELINE
--------------------------------------
+1. Load the cleaned dataset.
+2. Validate the input:
+   - Check that the dataset is not empty.
+   - Check required columns: date, sku and units.
+   - Check missing values in required columns.
+3. Convert date to datetime.
+4. Sort observations by SKU and date.
+5. Split each SKU chronologically:
+   - First 80%: Training set.
+   - Last 20%: Testing set.
+   - No shuffling.
+6. Build the Last-Value Baseline:
+   - Get the last units value from each SKU's training set.
+   - Repeat that value for the SKU's test observations.
+7. Build the Moving-Average Baseline:
+   - Calculate the mean of the last 7 training observations for each SKU.
+   - Repeat that mean for the SKU's test observations.
+8. Compare both baselines on the same test set.
+9. Calculate evaluation metrics:
+   - MAE per SKU and overall.
+   - RMSE per SKU and overall.
+10. Visualize actual demand versus both baseline predictions for each SKU.
+11. Run input-validation cases:
+   - T01: Valid input – expected PASS.
+   - T02: Empty input – expected FAIL.
+   - T03: Missing required column – expected FAIL.
+12. Record expected result, observed result and evidence.
+13. Export predictions, metrics and validation results.
+14. Verify exported files.
 
-7. INPUT
-   clean-time-series.csv
-   Prepared dataset from Task 1.
+OUTPUT FILES
+- output/task 2/baseline_predictions.csv
+- output/task 2/baseline_metrics.csv
+- output/task 2/validation-results-task2.csv
 
-8. FORECASTING OBJECTIVE
-   - Target variable: units.
-   - Time variable: date.
-   - Forecast demand separately for each SKU.
+==================================================
+TASK 2 – OVERALL RESULTS
+==================================================
 
-9. CHRONOLOGICAL TRAIN/TEST SPLIT
-   - Sorted each SKU by date.
-   - Applied an 80/20 chronological split.
-   - Did not shuffle the observations.
-   - Training records: 127.
-   - Testing records: 33.
+Last-Value Baseline:
+- MAE: 4.82
+- RMSE: 5.68
 
-10. BASELINE MODEL
-    - Used the Naive Forecast method.
-    - Selected the last observed training value for each SKU.
-    - Repeated that value across the SKU's test period.
-    - Excluded promotion from this first baseline.
+Moving-Average Baseline (7 observations):
+- MAE: 4.52
+- RMSE: 5.33
 
-11. EVALUATION
-    - Compared actual units with predicted units.
-    - Calculated MAE and RMSE for each SKU.
-    - Calculated overall MAE and RMSE across all test records.
+The Moving-Average Baseline achieved lower overall MAE and RMSE on the chronological test set.
 
-    Results:
-    SKU-01: MAE = 6.18, RMSE = 7.03
-    SKU-02: MAE = 3.64, RMSE = 4.51
-    SKU-03: MAE = 4.64, RMSE = 5.20
+==================================================
+TOOLS AND TECHNOLOGIES
+==================================================
 
-    Overall:
-    MAE = 4.82
-    RMSE = 5.68
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Scikit-learn
+- Google Colab
+- Git
+- GitHub
 
-12. VISUALIZATION
-    - Plotted Actual Units vs Predicted Units.
-    - Generated a separate chart for each SKU.
+==================================================
+ASSUMPTIONS AND LIMITATIONS
+==================================================
 
-13. OUTPUT
-    baseline_predictions.csv
-    baseline_metrics.csv
+- The practice dataset is synthetic.
+- Each SKU is processed independently.
+- The chronological split is performed separately for each SKU.
+- The moving average uses the last seven training observations.
+- Test-period actual values are not used to update predictions.
+- The baselines do not explicitly model trend, seasonality or promotion effects.
+- Results are based on one chronological holdout period.
 
-    Prediction records: 33.
-    Metrics: 3 SKU-level results + 1 overall result.
-
-14. LIMITATIONS
-    - Predictions remain constant during the test period.
-    - The baseline uses only the last training observation.
-    - Trend, seasonality, and promotion effects are not modeled.
-    - The baseline serves as a reference for future forecasting models.
+END OF WORKFLOW
