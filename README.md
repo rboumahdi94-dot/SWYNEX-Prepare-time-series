@@ -1,13 +1,14 @@
-# SWYNEX – Time Series Preparation & Chronological Baseline
+# SWYNEX – Time Series Preparation, Baseline Forecasting & Error Analysis
 
 **Machine Learning Engineer Internship – SWYNEX Technologies**
 
 ## Project Overview
 
-This repository contains two tasks from a simulated demand forecasting project using a synthetic time-series dataset.
+This repository contains three tasks from a simulated demand forecasting project using a synthetic time-series dataset.
 
 - **Task 1:** Prepare and validate time-series data.
 - **Task 2:** Build and compare chronological forecasting baselines.
+- **Task 3:** Compare forecast errors and inspect promotion-related errors.
 
 ## Repository Structure
 
@@ -23,13 +24,19 @@ SWYNEX-Prepare-time-series/
 │   │   ├── clean-time-series.csv
 │   │   └── validation-results.csv
 │   │
-│   └── task 2/
-│       ├── baseline_predictions.csv
-│       ├── baseline_metrics.csv
-│       └── validation-results-task2.csv
+│   ├── task 2/
+│   │   ├── baseline_predictions.csv
+│   │   ├── baseline_metrics.csv
+│   │   └── validation-results-task2.csv
+│   │
+│   └── task 3/
+│       ├── sku_error_comparison.csv
+│       ├── promotion_error_analysis.csv
+│       └── validation-results.csv
 │
 ├── time_series_preparation.ipynb
 ├── time_series_baseline.ipynb
+├── forecast_error_comparison.ipynb
 ├── README.md
 └── workflow.txt
 ```
@@ -151,6 +158,84 @@ The notebook records expected results, observed results and evidence.
 
 The notebook also generates actual-versus-predicted visualizations for each SKU.
 
+## Task 3 – Compare Forecast Errors
+
+### Objective
+
+Evaluate the forecasting errors of the two baseline methods for each SKU and inspect how errors differ between promotion and non-promotion records.
+
+### Input
+
+The task uses `baseline_predictions.csv` generated in Task 2.
+
+The input includes:
+
+- `date`
+- `sku`
+- `units`
+- `promotion`
+- `last_value_prediction`
+- `moving_average_7_prediction`
+
+### Steps Performed
+
+1. Loaded the baseline predictions generated in Task 2.
+2. Checked required columns and missing values.
+3. Calculated row-level forecast errors for both methods.
+4. Calculated absolute errors and squared errors.
+5. Grouped the results by SKU.
+6. Calculated MAE and RMSE for each SKU.
+7. Grouped the results by promotion status.
+8. Compared forecasting errors between promotion and non-promotion records.
+9. Validated the input using three test cases.
+10. Exported the error comparison results.
+
+### Error Analysis by SKU
+
+| SKU | Last Value MAE | Moving Average MAE | Last Value RMSE | Moving Average RMSE |
+|---|---:|---:|---:|---:|
+| SKU-01 | 6.18 | 5.48 | 7.03 | 6.25 |
+| SKU-02 | 3.64 | 3.34 | 4.51 | 4.23 |
+| SKU-03 | 4.64 | 4.73 | 5.20 | 5.30 |
+
+The Moving Average baseline achieved lower errors for SKU-01 and SKU-02. The Last Value baseline performed slightly better for SKU-03.
+
+### Promotion Error Analysis
+
+The 33 test records were grouped according to promotion status:
+
+- `promotion = 0`: No active promotion.
+- `promotion = 1`: Active promotion.
+
+| Promotion | Records | Last Value MAE | Moving Average MAE | Last Value RMSE | Moving Average RMSE |
+|---|---:|---:|---:|---:|---:|
+| 0 | 17 | 4.12 | 3.62 | 4.86 | 4.24 |
+| 1 | 16 | 5.56 | 5.46 | 6.44 | 6.27 |
+
+### Key Findings
+
+- Both baseline methods showed higher errors during promotion records.
+- The Moving Average baseline achieved lower MAE and RMSE in both promotion groups.
+- Promotion records were associated with higher forecasting errors in this test dataset.
+
+This comparison is descriptive and does not establish that promotions directly caused the increase in forecasting errors.
+
+### Validation
+
+Three validation cases were performed:
+
+- T01: Normal input – expected PASS.
+- T02: Empty input – expected FAIL.
+- T03: Invalid promotion value – expected FAIL.
+
+All three tests passed because the observed validation results matched the expected results.
+
+### Outputs
+
+- `sku_error_comparison.csv`
+- `promotion_error_analysis.csv`
+- `validation-results.csv`
+
 ## Assumptions
 
 - The cleaned Task 1 dataset is used as the source of truth.
@@ -159,6 +244,7 @@ The notebook also generates actual-versus-predicted visualizations for each SKU.
 - The chronological split is 80% training and 20% testing.
 - The moving-average window uses the last seven training observations.
 - Predictions remain constant throughout each SKU's test period.
+- Promotion values are represented by 0 and 1.
 
 ## Limitations
 
@@ -166,6 +252,7 @@ The notebook also generates actual-versus-predicted visualizations for each SKU.
 - The baselines do not explicitly model trends, seasonality or promotion effects.
 - Seven observations do not necessarily represent seven calendar days if dates are missing.
 - Evaluation uses one chronological holdout period.
+- The promotion analysis is descriptive and does not establish causality.
 - These baselines are reference methods, not advanced forecasting models.
 
 ## Tools & Technologies

@@ -1,20 +1,20 @@
-SWYNEX – ORIGINAL-TO-OUTPUT WORKFLOW
-Machine Learning Engineer Internship
+# SWYNEX – ORIGINAL-TO-OUTPUT WORKFLOW
+## Machine Learning Engineer Internship
 
 ==================================================
 TASK 1 – PREPARE TIME SERIES
 ==================================================
 
-INPUT FILES
+### INPUT FILES
 - practice-data.csv
 - data-dictionary.csv
 
-PROCESS
+### PROCESS
 
 1. Load the original dataset.
 2. Inspect rows, columns, data types and dataset dimensions.
 3. Check missing values.
-4. Convert date column to datetime.
+4. Convert the date column to datetime.
 5. Sort records by SKU and date.
 6. Check duplicate SKU-date combinations.
 7. Check missing dates for each SKU.
@@ -25,7 +25,7 @@ PROCESS
    - T03: Invalid promotion value.
 10. Export the cleaned dataset and validation results.
 
-OUTPUT FILES
+### OUTPUT FILES
 - output/task 1/clean-time-series.csv
 - output/task 1/validation-results.csv
 
@@ -33,10 +33,10 @@ OUTPUT FILES
 TASK 2 – BUILD CHRONOLOGICAL BASELINE
 ==================================================
 
-INPUT FILE
+### INPUT FILE
 - output/task 1/clean-time-series.csv
 
-PROCESS
+### PROCESS
 
 1. Load the cleaned dataset.
 2. Validate the input:
@@ -68,7 +68,7 @@ PROCESS
 13. Export predictions, metrics and validation results.
 14. Verify exported files.
 
-OUTPUT FILES
+### OUTPUT FILES
 - output/task 2/baseline_predictions.csv
 - output/task 2/baseline_metrics.csv
 - output/task 2/validation-results-task2.csv
@@ -77,15 +77,82 @@ OUTPUT FILES
 TASK 2 – OVERALL RESULTS
 ==================================================
 
-Last-Value Baseline:
+**Last-Value Baseline:**
 - MAE: 4.82
 - RMSE: 5.68
 
-Moving-Average Baseline (7 observations):
+**Moving-Average Baseline (7 observations):**
 - MAE: 4.52
 - RMSE: 5.33
 
 The Moving-Average Baseline achieved lower overall MAE and RMSE on the chronological test set.
+
+==================================================
+TASK 3 – COMPARE FORECAST ERRORS
+==================================================
+
+### INPUT FILE
+- output/task 2/baseline_predictions.csv
+
+### PROCESS
+
+1. Load the baseline predictions dataset.
+2. Validate the input:
+   - Check that the dataset is not empty.
+   - Check required columns: date, sku, units and promotion.
+   - Check missing values.
+3. Verify prediction columns for both baseline models.
+4. Calculate prediction errors:
+   - Error = Actual units - Predicted units.
+   - Absolute error.
+   - Squared error.
+5. Calculate MAE and RMSE for each SKU and each baseline.
+6. Compare forecast errors between:
+   - Last-Value Baseline.
+   - Moving-Average Baseline.
+7. Analyze errors by promotion status:
+   - Promotion = 0.
+   - Promotion = 1.
+8. Compare the error metrics between promotion and non-promotion records.
+9. Interpret the results and identify which baseline performs better for each SKU.
+10. Run input-validation cases:
+    - T01: Normal input – expected PASS.
+    - T02: Empty input – expected FAIL.
+    - T03: Invalid promotion value – expected FAIL.
+11. Record expected result, observed result and evidence.
+12. Export SKU comparison, promotion analysis and validation results.
+13. Verify exported files.
+
+### OUTPUT FILES
+- output/task 3/sku_error_comparison.csv
+- output/task 3/promotion_error_analysis.csv
+- output/task 3/validation-results.csv
+
+==================================================
+TASK 3 – RESULTS
+==================================================
+
+### Per-SKU Comparison
+
+| SKU | Last-Value MAE | Last-Value RMSE | Moving-Average MAE | Moving-Average RMSE |
+|---|---:|---:|---:|---:|
+| SKU-01 | 6.18 | 7.03 | 5.48 | 6.25 |
+| SKU-02 | 3.64 | 4.51 | 3.34 | 4.23 |
+| SKU-03 | 4.64 | 5.20 | 4.73 | 5.30 |
+
+### Promotion Error Analysis
+
+| Promotion | Records | Last-Value MAE | Last-Value RMSE | Moving-Average MAE | Moving-Average RMSE |
+|---|---:|---:|---:|---:|---:|
+| 0 | 17 | 4.12 | 4.86 | 3.62 | 4.24 |
+| 1 | 16 | 5.56 | 6.44 | 5.46 | 6.27 |
+
+### Interpretation
+
+- Moving Average performed better for SKU-01 and SKU-02.
+- Last Value performed slightly better for SKU-03.
+- Both baselines showed higher errors on promotion records.
+- This is a descriptive observation and does not establish that promotions caused higher forecasting errors.
 
 ==================================================
 TOOLS AND TECHNOLOGIES
@@ -110,6 +177,7 @@ ASSUMPTIONS AND LIMITATIONS
 - The moving average uses the last seven training observations.
 - Test-period actual values are not used to update predictions.
 - The baselines do not explicitly model trend, seasonality or promotion effects.
+- Promotion analysis describes observed error differences and does not prove causation.
 - Results are based on one chronological holdout period.
 
 END OF WORKFLOW

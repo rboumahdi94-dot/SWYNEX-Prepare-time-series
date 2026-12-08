@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,evidence,pass_fail
+T01,Normal input,PASS,PASS,No validation errors found,PASS
+T02,Empty input,FAIL,FAIL,Input data is empty,PASS
+T03,Invalid promotion,FAIL,FAIL,Invalid promotion value,PASS
