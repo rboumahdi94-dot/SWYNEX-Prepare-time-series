@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,verdict
+T01,Normal input,PASS,PASS,PASS
+T02,Empty input,FAIL,FAIL,PASS
+T03,Invalid promotion,FAIL,FAIL,PASS

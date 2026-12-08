@@ -1,0 +1,14 @@
+{
+    "project": "Demand Forecasting",
+    "train_ratio": 0.8,
+    "moving_average_window": 7,
+    "models_by_sku": {
+        "SKU-01": "moving_average_7",
+        "SKU-02": "moving_average_7",
+        "SKU-03": "last_value"
+    },
+    "date_column": "date",
+    "target_column": "units",
+    "group_column": "sku",
+    "promotion_column": "promotion"
+}
