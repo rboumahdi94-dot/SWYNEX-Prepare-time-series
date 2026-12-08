@@ -1,0 +1,4 @@
+test_id,test_case,expected_result,observed_result,test_status,evidence
+T01,Valid input,PASS,PASS,PASS,
+T02,Empty input,FAIL,FAIL,PASS,Input data is empty
+T03,Missing required column (units),FAIL,FAIL,PASS,Missing required columns: ['units']
