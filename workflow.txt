@@ -1,6 +1,8 @@
-
 ORIGINAL-TO-OUTPUT WORKFLOW
 ===========================
+
+TASK 1 — PREPARE TIME SERIES
+----------------------------
 
 1. INPUT
    practice-data.csv
@@ -30,3 +32,60 @@ ORIGINAL-TO-OUTPUT WORKFLOW
    Final dataset: 160 rows, 4 columns.
    Missing values: 0.
    Duplicate SKU-date records: 0.
+
+
+TASK 2 — BUILD CHRONOLOGICAL BASELINE
+-------------------------------------
+
+7. INPUT
+   clean-time-series.csv
+   Prepared dataset from Task 1.
+
+8. FORECASTING OBJECTIVE
+   - Target variable: units.
+   - Time variable: date.
+   - Forecast demand separately for each SKU.
+
+9. CHRONOLOGICAL TRAIN/TEST SPLIT
+   - Sorted each SKU by date.
+   - Applied an 80/20 chronological split.
+   - Did not shuffle the observations.
+   - Training records: 127.
+   - Testing records: 33.
+
+10. BASELINE MODEL
+    - Used the Naive Forecast method.
+    - Selected the last observed training value for each SKU.
+    - Repeated that value across the SKU's test period.
+    - Excluded promotion from this first baseline.
+
+11. EVALUATION
+    - Compared actual units with predicted units.
+    - Calculated MAE and RMSE for each SKU.
+    - Calculated overall MAE and RMSE across all test records.
+
+    Results:
+    SKU-01: MAE = 6.18, RMSE = 7.03
+    SKU-02: MAE = 3.64, RMSE = 4.51
+    SKU-03: MAE = 4.64, RMSE = 5.20
+
+    Overall:
+    MAE = 4.82
+    RMSE = 5.68
+
+12. VISUALIZATION
+    - Plotted Actual Units vs Predicted Units.
+    - Generated a separate chart for each SKU.
+
+13. OUTPUT
+    baseline_predictions.csv
+    baseline_metrics.csv
+
+    Prediction records: 33.
+    Metrics: 3 SKU-level results + 1 overall result.
+
+14. LIMITATIONS
+    - Predictions remain constant during the test period.
+    - The baseline uses only the last training observation.
+    - Trend, seasonality, and promotion effects are not modeled.
+    - The baseline serves as a reference for future forecasting models.

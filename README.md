@@ -1,10 +1,15 @@
-# SWYNEX – Prepare Time Series
+# SWYNEX – Prepare Time Series & Build Chronological Baseline
 
 ## 1. Project Overview
 
-This project focuses on preparing a fictional time series dataset for a demand forecasting task.
+This project is part of the SWYNEX Machine Learning Engineer internship simulation.
 
-The objective is to organize the data by SKU and date, detect missing dates, validate input data, and produce a clean dataset.
+It focuses on preparing a fictional time series dataset and building a simple chronological baseline for demand forecasting.
+
+The project is divided into two tasks:
+
+- **Task 1 – Prepare Time Series:** Inspect, validate, and clean the dataset.
+- **Task 2 – Build Chronological Baseline:** Split the data chronologically, generate naive forecasts, and evaluate their performance.
 
 ## 2. Input Files
 
@@ -23,7 +28,9 @@ The dataset contains 160 records and 4 columns:
 | units | Number of units |
 | promotion | Promotion indicator (0 or 1) |
 
-## 4. Data Preparation
+## 4. Task 1 – Prepare Time Series
+
+### Data Preparation
 
 The following steps were performed:
 
@@ -36,14 +43,14 @@ The following steps were performed:
 7. Checked constraints on units and promotion.
 8. Saved the cleaned dataset as `clean-time-series.csv`.
 
-## 5. Assumptions
+### Assumptions
 
 - Daily frequency was assumed for missing-date detection because the data dictionary does not specify the observation frequency.
 - Missing dates were checked only between the first and last observed dates for each SKU.
 - No future values were used to fill missing dates or estimate missing demand.
 - Original units and promotion values were not modified.
 
-## 6. Validation Results
+### Validation Results
 
 Three validation tests were performed:
 
@@ -53,7 +60,7 @@ Three validation tests were performed:
 
 All three validation tests passed.
 
-## 7. Final Output
+### Final Output
 
 Output file: `clean-time-series.csv`
 
@@ -63,8 +70,76 @@ Final dataset:
 - Missing values: 0
 - Duplicate SKU-date combinations: 0
 
-## 8. Limitations
+## 5. Task 2 – Build Chronological Baseline
+
+### Objective
+
+Build a simple naive forecasting baseline to predict demand (`units`) for each SKU and evaluate its performance.
+
+### Chronological Train/Test Split
+
+The cleaned dataset was sorted by SKU and date.
+
+An 80/20 chronological split was applied separately to each SKU:
+
+- Training records: 127
+- Testing records: 33
+- Training data contains earlier observations.
+- Testing data contains later observations.
+- Data was not shuffled.
+
+### Baseline Method
+
+A naive forecasting method was used.
+
+For each SKU, the last observed `units` value in the training set was used as the prediction for every date in that SKU's test set.
+
+The predictions remain constant throughout the test period.
+
+### Evaluation Metrics
+
+Two evaluation metrics were calculated:
+
+- **MAE (Mean Absolute Error):** Measures the average absolute difference between actual and predicted values.
+- **RMSE (Root Mean Squared Error):** Measures the square root of the average squared prediction errors.
+
+Lower values indicate better prediction accuracy.
+
+### Baseline Results
+
+| SKU | MAE | RMSE |
+|---|---:|---:|
+| SKU-01 | 6.18 | 7.03 |
+| SKU-02 | 3.64 | 4.51 |
+| SKU-03 | 4.64 | 5.20 |
+| **OVERALL** | **4.82** | **5.68** |
+
+The overall metrics were calculated using all 33 test observations.
+
+### Visualization
+
+Actual demand was compared with predicted demand for each SKU using separate charts.
+
+### Output Files
+
+- `baseline_predictions.csv`: Actual and predicted demand values for the test period.
+- `baseline_metrics.csv`: MAE and RMSE evaluation results for each SKU and overall.
+
+## 6. Limitations
 
 - The dataset is fictional and intended for practice.
 - Daily frequency is an assumption, not a confirmed property of the source data.
-- No forecasting model was trained in this preparation task.
+- The naive baseline uses only the last training observation.
+- Predictions remain constant throughout the test period.
+- The baseline does not account for trends, seasonality, or promotion effects.
+- The baseline is a reference point for evaluating more advanced forecasting models.
+
+## 7. Tools and Technologies
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Scikit-learn
+- Google Colab
+- Git and GitHub
